@@ -1,102 +1,269 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Urban Salon</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Urban Salon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0d0d0d;
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: #000;
+    padding: 25px 0;
+    text-align: center;
+    border-bottom: 1px solid gold;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    color: gold;
+    font-size: 42px;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+/* HERO */
+.hero {
+    height: 95vh;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url("https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1400&q=80");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h2 {
+    font-size: 55px;
+    color: gold;
+}
+
+.hero p {
+    font-size: 18px;
+    max-width: 600px;
+}
+
+.btn {
+    margin-top: 30px;
+    padding: 14px 40px;
+    background: gold;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    box-shadow: 0 0 30px gold;
+}
+
+/* SERVICES */
+.services {
+    padding: 100px 20px;
+    text-align: center;
+    background: #111;
+}
+
+.services h2 {
+    color: gold;
+    margin-bottom: 60px;
+    font-size: 34px;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    width: 320px;
+    transition: 0.4s;
+    border: 1px solid #222;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 1s forwards;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card h3 {
+    color: gold;
+}
+
+.card p {
+    color: #ccc;
+}
+
+.card h4 {
+    margin-top: 15px;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px rgba(255,215,0,0.5);
+}
+
+/* CONTACT */
+#contact {
+    padding: 80px 20px;
+    text-align: center;
+    background: #0d0d0d;
+}
+
+#contact h2 {
+    color: gold;
+}
+
+#contact p {
+    color: #ccc;
+}
+
+/* FOOTER */
+footer {
+    background: #000;
+    color: gold;
+    text-align: center;
+    padding: 20px;
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px 18px;
+    border-radius: 50%;
+    font-size: 22px;
+    text-decoration: none;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.whatsapp:hover {
+    transform: scale(1.1);
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 32px;
     }
 
-    header {
-      background: black;
-      color: white;
-      padding: 20px;
-      text-align: center;
+    .services-container {
+        flex-direction: column;
+        align-items: center;
     }
+}
 
-    .hero {
-      padding: 60px 20px;
-      text-align: center;
-      background: white;
-    }
-
-    .hero h1 {
-      font-size: 36px;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 20px;
-      background: black;
-      color: white;
-      text-decoration: none;
-    }
-
-    .services {
-      padding: 40px 20px;
-      text-align: center;
-    }
-
-    .service-box {
-      margin: 20px 0;
-      padding: 20px;
-      background: white;
-    }
-
-    footer {
-      background: black;
-      color: white;
-      text-align: center;
-      padding: 15px;
-    }
-  </style>
+</style>
 </head>
 
 <body>
 
 <header>
-  <h2>Urban Salon</h2>
+    <h1>Urban Salon</h1>
 </header>
 
 <section class="hero">
-  <h1>Style That Defines You</h1>
-  <p>Professional grooming services in Bengaluru</p>
-  <a href="#contact" class="btn">Book Appointment</a>
+    <h2>Luxury Grooming Experience</h2>
+    <p>Premium hair styling, beard grooming & skin treatments in Bengaluru.</p>
+    <a href="#contact" class="btn">Book Appointment</a>
 </section>
 
 <section class="services">
-  <h2>Our Services</h2>
+    <h2>Our Premium Services</h2>
 
-  <div class="service-box">
-    <h3>Haircut</h3>
-    <p>Modern and classic styles</p>
-  </div>
+    <div class="services-container">
 
-  <div class="service-box">
-    <h3>Beard Styling</h3>
-    <p>Sharp and clean finish</p>
-  </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Haircut</h3>
+                <p>Modern & Classic Styles</p>
+                <h4>₹499</h4>
+            </div>
+        </div>
 
-  <div class="service-box">
-    <h3>Facial</h3>
-    <p>Premium skin care treatment</p>
-  </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Beard Styling</h3>
+                <p>Sharp and Clean Finish</p>
+                <h4>₹299</h4>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Facial Treatment</h3>
+                <p>Deep Cleansing & Skin Glow</p>
+                <h4>₹799</h4>
+            </div>
+        </div>
+
+    </div>
 </section>
 
-<section id="contact" class="services">
-  <h2>Contact Us</h2>
-  <p>📞 78425XXXXX</p>
-  <p>📍 Bengaluru</p>
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 78425XXXXX</p>
+    <p>📍 Bengaluru</p>
 </section>
 
 <footer>
-  <p>© 2026 Urban Salon</p>
+    <p>© 2026 Urban Salon | All Rights Reserved</p>
 </footer>
+
+<a href="https://wa.me/9178425XXXXX" class="whatsapp">💬</a>
 
 </body>
 </html>
